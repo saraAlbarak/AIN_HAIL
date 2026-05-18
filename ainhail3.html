@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اللوحة الرئيسية - عين حائل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: #f1f5f9; color: #0f172a; direction: rtl; padding-bottom: 120px; overflow-x: hidden; }
+        
+        /* الهيدر العلوي */
+        .navbar { background-color: #ffffff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .logo-box { background-color: #0c3e75; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .logo-info h1 { font-size: 16px; font-weight: 700; color: #0f172a; }
+        .logo-info p { font-size: 11px; color: #64748b; }
+        .nav-left { display: flex; align-items: center; gap: 12px; }
+        .btn-nav-login { background-color: #062b53; color: white; border: none; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .user-avatar-placeholder { width: 36px; height: 36px; background-color: #bae6fd; color: #0369a1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+        
+        /* الحاوية الرئيسية */
+        .app-container { max-w: 1300px; margin: 25px auto; padding: 0 30px; display: flex; flex-direction: column; gap: 25px; }
+        
+        /* البنر الترحيبي */
+        .welcome-hero { background: linear-gradient(135deg, #022349 0%, #0052a3 100%); border-radius: 28px; padding: 45px 50px; color: white; display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden; }
+        .hero-badge { background-color: rgba(217, 119, 6, 0.15); color: #fbbf24; padding: 4px 12px; border-radius: 20px; font-size: 12px; display: inline-block; margin-bottom: 12px; }
+        .hero-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .hero-desc { color: #93c5fd; font-size: 14px; max-w: 550px; line-height: 1.6; }
+        .hero-actions { display: flex; gap: 12px; z-index: 10; }
+        .btn-action-white { background-color: white; color: #022349; border: none; padding: 12px 24px; border-radius: 25px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .btn-action-trans { background-color: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255, 255, 255, 0.2); padding: 12px 24px; border-radius: 25px; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+        /* منطقة العمل الرئيسية */
+        .main-workspace { display: grid; grid-template-columns: 3.5fr 8.5fr; gap: 20px; }
+        @media (max-w: 992px) { .main-workspace { grid-template-columns: 1fr; } }
+        .workspace-right-panel { display: flex; flex-direction: column; gap: 15px; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; }
+        .panel-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+        .services-vertical-stack { display: flex; flex-direction: column; gap: 12px; }
+        .service-row-card { background-color: #ffffff; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #e2e8f0; }
+        .service-row-icon { font-size: 24px; margin-bottom: 8px; }
+        .service-row-card span { font-size: 13px; font-weight: 700; color: #334155; }
+
+        /* كروت الإحصائيات الأربعة */
+        .stats-horizontal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .stat-pillar-card { background-color: #ffffff; border-radius: 24px; padding: 24px 20px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 250px; }
+        .pillar-badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 12px; align-self: flex-start; }
+        .pill-blue { background-color: #e0f2fe; color: #0369a1; }
+        .pill-orange { background-color: #ffedd5; color: #c2410c; }
+        .pill-green { background-color: #dcfce7; color: #15803d; }
+        .pill-amber { background-color: #fef3c7; color: #b45309; }
+        .pillar-icon-top { font-size: 20px; color: #0284c7; margin-top: 10px; }
+        .pillar-number { font-size: 36px; font-weight: 700; color: #0f172a; }
+        .pillar-label { font-size: 12px; color: #64748b; font-weight: 500; }
+
+        /* المنطقة السفلية الثابتة */
+        .secondary-workspace { display: grid; grid-template-columns: 3.5fr 8.5fr; gap: 20px; }
+        @media (max-w: 992px) { .secondary-workspace { grid-template-columns: 1fr; } }
+        .chart-card { background-color: #ffffff; border-radius: 24px; padding: 20px; border: 1px solid #e2e8f0; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+        .chart-mock-svg { width: 100%; height: 80px; margin-top: 15px; }
+
+        /* كرت ملخص المساعد الذكي (الثابت مثل الصورة الأصلية) */
+        .ai-dark-panel { background-color: #021d3a; color: white; border-radius: 28px; padding: 30px; display: flex; align-items: flex-start; gap: 20px; width: 100%; }
+        .ai-spark-circle { background-color: rgba(255, 255, 255, 0.08); color: #38bdf8; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .ai-panel-content { width: 100%; }
+        .ai-panel-header-line { display: flex; justify-content: space-between; align-items: center; }
+        .ai-panel-title { font-size: 15px; font-weight: 700; }
+        .ai-panel-update-tag { font-size: 11px; color: #64748b; }
+        .ai-panel-body-text { font-size: 14px; color: #cbd5e1; margin-top: 12px; line-height: 1.6; }
+
+        /* شريط المهام السفلي المتناسق من اليمين لليسار */
+        .app-bottom-navbar { position: fixed; bottom: 0; left: 0; right: 0; background-color: rgba(255, 255, 255, 0.95); border-top: 1px solid #e2e8f0; padding: 10px 40px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -4px 12px rgba(0,0,0,0.02); z-index: 100; }
+        .bottom-nav-action-btn { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-size: 12px; width: 70px; }
+        .bottom-nav-action-btn.is-active, .bottom-nav-action-btn:hover { color: #0369a1; font-weight: 700; }
+        .bottom-nav-action-btn i { font-size: 20px; }
+        .bottom-nav-center-holder { position: relative; top: -24px; }
+        .btn-floating-center-add { background-color: #025cb8; color: white; border: none; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 92, 184, 0.35); }
+
+        /* ==================== نافذة الشات المنبثقة الذكية (تظهر عند الطلب) ==================== */
+        .ai-drawer-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: none; z-index: 300; justify-content: flex-end; }
+        .ai-drawer-content { background: #021d3a; color: white; width: 100%; max-w: 450px; height: 100%; display: flex; flex-direction: column; box-shadow: -10px 0 25px rgba(0,0,0,0.2); animation: slideIn 0.3s ease-out; }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        .drawer-header { padding: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .drawer-header-title { display: flex; align-items: center; gap: 12px; }
+        .drawer-header h4 { font-size: 16px; font-weight: 700; }
+        .drawer-header p { font-size: 11px; color: #94a3b8; }
+        .btn-close-drawer { background: rgba(255,255,255,0.1); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        .drawer-messages-box { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .drawer-messages-box::-webkit-scrollbar { width: 4px; }
+        .drawer-messages-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+        
+        .chat-msg { padding: 12px 16px; border-radius: 18px; max-w: 85%; font-size: 13px; line-height: 1.6; }
+        .chat-msg.bot { background: rgba(255,255,255,0.06); color: #e2e8f0; align-self: flex-start; border-top-right-radius: 4px; }
+        .chat-msg.user { background: #025cb8; color: white; align-self: flex-end; border-top-left-radius: 4px; }
+
+        .drawer-input-area { padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); background: #011427; display: flex; gap: 10px; align-items: center; }
+        .drawer-input-area input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: white; flex: 1; padding: 12px 18px; border-radius: 25px; outline: none; font-size: 13px; }
+        .drawer-input-area input::placeholder { color: #64748b; }
+        .btn-drawer-send { background: #38bdf8; color: #021d3a; border: none; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+        /* مودال البلاغات */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
+        .modal-body { background: white; padding: 30px; border-radius: 24px; width: 100%; max-w: 420px; }
+        .modal-body h3 { margin-bottom: 20px; font-weight: 700; }
+        .input-block { margin-bottom: 16px; }
+        .input-block label { display: block; font-size: 12px; margin-bottom: 6px; color: #475569; font-weight: 700; }
+        .input-block select, .input-block textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; outline: none; }
+        .action-block { display: flex; gap: 12px; margin-top: 20px; }
+        .btn-send { background: #025cb8; color: white; border: none; flex: 2; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 700; }
+        .btn-close { background: #f1f5f9; color: #475569; border: none; flex: 1; padding: 12px; border-radius: 12px; cursor: pointer; }
+        
+        .text-hl-yellow { color: #fbbf24; font-weight: 700; }
+        .text-hl-link { color: #38bdf8; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-right">
+            <div class="logo-box"><i class="fa-regular fa-eye"></i></div>
+            <div class="logo-info">
+                <h1>عين حائل</h1>
+                <p>AIN HAIL - إمارة حائل</p>
+            </div>
+        </div>
+        <div class="nav-left">
+            <div class="user-avatar-placeholder">م</div>
+            <button class="btn-nav-login">مسجل الدخول</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section class="welcome-hero">
+            <div>
+                <span class="hero-badge">● متصل - جلسة آمنة</span>
+                <h2 class="hero-title">مرحباً، محمد العتيبي</h2>
+                <p class="hero-desc">مساعدك الذكي في إمارة حائل. قدم بلاغاً، تابع طلباتك، أو اطلب خدمة حكومية في ثوانٍ معدودة.</p>
+            </div>
+            <div class="hero-actions">
+                <button onclick="toggleReportModal()" class="btn-action-white"><i class="fa-solid fa-plus"></i> بلاغ جديد</button>
+                <button onclick="toggleMAlDrawer()" class="btn-action-trans"><i class="fa-solid fa-wand-magic-sparkles"></i> اسأل عين حائل</button>
+            </div>
+        </section>
+
+        <div class="main-workspace">
+            <div class="workspace-right-panel">
+                <div class="panel-header"><h3 class="panel-title">خدمات سريعة</h3></div>
+                <div class="services-vertical-stack">
+                    <div class="service-row-card"><div class="service-row-icon">🎪</div><span>تصريح فعالية</span></div>
+                    <div class="service-row-card"><div class="service-row-icon">❓</div><span>استفسار</span></div>
+                </div>
+            </div>
+
+            <div class="stats-horizontal-grid">
+                <div class="stat-pillar-card">
+                    <span class="pillar-badge pill-blue">2+</span>
+                    <i class="fa-regular fa-file-lines pillar-icon-top"></i>
+                    <div><div class="pillar-number" id="num-total">07</div><div class="pillar-label">بلاغاتي</div></div>
+                </div>
+                <div class="stat-pillar-card">
+                    <span class="pillar-badge pill-orange">نشط</span>
+                    <i class="fa-solid fa-spinner pillar-icon-top"></i>
+                    <div><div class="pillar-number" id="num-pending">03</div><div class="pillar-label">قيد المعالجة</div></div>
+                </div>
+                <div class="stat-pillar-card">
+                    <span class="pillar-badge pill-green">1+</span>
+                    <i class="fa-regular fa-circle-check pillar-icon-top"></i>
+                    <div><div class="pillar-number" id="num-completed">04</div><div class="pillar-label">مكتملة</div></div>
+                </div>
+                <div class="stat-pillar-card">
+                    <span class="pillar-badge pill-amber">4%+</span>
+                    <i class="fa-solid fa-chart-line pillar-icon-top"></i>
+                    <div><div class="pillar-number">96%</div><div class="pillar-label">رضا الخدمة</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="secondary-workspace">
+            <div class="chart-card">
+                <h3 class="panel-title">حركة البلاغات</h3>
+                <svg class="chart-mock-svg" viewBox="0 0 100 30" preserveAspectRatio="none">
+                    <path d="M0,25 Q15,10 30,22 T60,5 T90,18 T100,10" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="ai-dark-panel">
+                <div class="ai-spark-circle"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="ai-panel-content">
+                    <div class="ai-panel-header-line">
+                        <h4 class="ai-panel-title">ملخص M.A.I المساعد الذكي</h4>
+                        <span class="ai-panel-update-tag">محدث الآن</span>
+                    </div>
+                    <p class="ai-panel-body-text" id="summary-text">
+                        بلاغك الأخير رقم <span class="text-hl-yellow">#HL-2048</span> تمت إحالته وتوجيهه بنجاح إلى <span class="text-hl-link">بلدية حائل - قسم الإنارة والطرق</span>. اضغط على أيقونة المساعد بالأسفل للتحدث معي مباشرة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="app-bottom-navbar">
+        <button class="bottom-nav-action-btn is-active"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+        <button class="bottom-nav-action-btn"><i class="fa-solid fa-file-shield"></i><span>الخدمات</span></button>
+        
+        <div class="bottom-nav-center-holder">
+            <button onclick="toggleReportModal()" class="btn-floating-center-add"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        
+        <button class="bottom-nav-action-btn" onclick="toggleMAlDrawer()"><i class="fa-regular fa-comment-dots"></i><span>المساعد</span></button>
+        <button class="bottom-nav-action-btn"><i class="fa-regular fa-bell"></i><span>التنبيهات</span></button>
+    </nav>
+
+    <div id="aiDrawer" class="ai-drawer-overlay" onclick="closeDrawerOutside(event)">
+        <div class="ai-drawer-content" onclick="event.stopPropagation()">
+            <div class="drawer-header">
+                <div class="drawer-header-title">
+                    <div class="ai-spark-circle"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div>
+                        <h4>M.A.I المساعد الذكي</h4>
+                        <p>منصة عين حائل التفاعلية</p>
+                    </div>
+                </div>
+                <button class="btn-close-drawer" onclick="toggleMAlDrawer()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="drawer-messages-box" id="drawerChatBox">
+                <div class="chat-msg bot">أهلاً بك محمد العتيبي! أنا مساعدك الذكي الشخصي لعين حائل 🌟، كيف يمكنني إجابتك أو مساعدتك في خدمات منطقة حائل اليوم؟</div>
+            </div>
+            
+            <div class="drawer-input-area">
+                <input type="text" id="drawerUserInput" placeholder="اكتب سؤالك هنا (مثال: ما هي حالة بلاغاتي؟)..." onkeypress="handleDrawerKeyPress(event)">
+                <button class="btn-drawer-send" onclick="sendDrawerMessage()"><i class="fa-solid fa-location-arrow">←</i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="newReportModal" class="modal-overlay">
+        <div class="modal-body">
+            <h3>إنشاء بلاغ جديد</h3>
+            <form id="submissionForm">
+                <div class="input-block">
+                    <label>نوع الخدمة أو البلاغ</label>
+                    <select id="reportCategory">
+                        <option value="الإنارة والأعمدة">أعطال الإنارة والأعمدة</option>
+                        <option value="نظافة الطرق">النظافة وإصلاح الطرق</option>
+                        <option value="التحسين البيئي">الحدائق والتحسين البيئي</option>
+                    </select>
+                </div>
+                <div class="input-block">
+                    <label>تفاصيل المشكلة والموقع</label>
+                    <textarea id="reportContext" rows="3" placeholder="يرجى وصف المشكلة بوضوح للذكاء الاصطناعي..." required></textarea>
+                </div>
+                <div class="action-block">
+                    <button type="submit" class="btn-send">إرسال البلاغ فوراً</button>
+                    <button type="button" onclick="toggleReportModal()" class="btn-close">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function initDashboard() {
+            let total = localStorage.getItem('total_reports') || 7;
+            let pending = localStorage.getItem('pending_reports') || 3;
+            let completed = localStorage.getItem('completed_reports') || 4;
+
+            document.getElementById('num-total').innerText = String(total).padStart(2, '0');
+            document.getElementById('num-pending').innerText = String(pending).padStart(2, '0');
+            document.getElementById('num-completed').innerText = String(completed).padStart(2, '0');
+        }
+
+        function toggleReportModal() {
+            const modal = document.getElementById('newReportModal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        // إظهار وإخفاء شاشة الشات الجانبية للمساعد
+        function toggleMAlDrawer() {
+            const drawer = document.getElementById('aiDrawer');
+            if(drawer.style.display === 'flex') {
+                drawer.style.display = 'none';
+            } else {
+                drawer.style.display = 'flex';
+                setTimeout(() => document.getElementById('drawerUserInput').focus(), 100);
+            }
+        }
+
+        function closeDrawerOutside(e) {
+            document.getElementById('aiDrawer').style.display = 'none';
+        }
+
+        // استقبال ومعالجة البلاغات الجديدة
+        document.getElementById('submissionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const category = document.getElementById('reportCategory').value;
+            const randId = Math.floor(1000 + Math.random() * 9000);
+            
+            let newTotal = parseInt(localStorage.getItem('total_reports') || 7) + 1;
+            let newPending = parseInt(localStorage.getItem('pending_reports') || 3) + 1;
+            
+            localStorage.setItem('total_reports', newTotal);
+            localStorage.setItem('pending_reports', newPending);
+            
+            // تحديث نص الكارت الترحيبي السفلي تلقائياً
+            document.getElementById('summary-text').innerHTML = `بلاغك الجديد رقم <span class="text-hl-yellow">#HL-${randId}</span> تم فحصه بالكامل وإحالته فوراً لـ <span class="text-hl-link">بلدية حائل - قسم ${category}</span> للبدء في المعالجة.`;
+
+            // إرسال تنبيه كذلك لداخل صندوق الشات ليكون متزامناً
+            const drawerChatBox = document.getElementById('drawerChatBox');
+            drawerChatBox.innerHTML += `<div class="chat-msg bot">📢 نظام عين حائل: تم تسجيل بلاغ جديد لك لقطاع (${category}) برقم تتبع <span class="text-hl-yellow">#HL-${randId}</span>.</div>`;
+
+            initDashboard();
+            toggleReportModal();
+            this.reset();
+        });
+
+        // تشغيل وإرسال رسائل الشات المنبثق الذكي
+        async function sendDrawerMessage() {
+    const input = document.getElementById('drawerUserInput');
+    const query = input.value.trim();
+    if (!query) return;
+
+    const drawerChatBox = document.getElementById('drawerChatBox');
+    
+    drawerChatBox.innerHTML += `<div class="chat-msg user">${query}</div>`;
+    input.value = '';
+    
+    const typingId = "typing-" + Date.now();
+    drawerChatBox.innerHTML += `<div class="chat-msg bot" id="${typingId}"><i class="fa-solid fa-spinner fa-spin"></i> جاري التفكير...</div>`;
+    drawerChatBox.scrollTop = drawerChatBox.scrollHeight;
+
+    try {
+        const response = await fetch('http://localhost:3000/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: query })
+        });
+        
+        const data = await response.json();
+        
+        document.getElementById(typingId).remove();
+        drawerChatBox.innerHTML += `<div class="chat-msg bot">${data.reply}</div>`;
+        
+    } catch (error) {
+        document.getElementById(typingId).remove();
+        drawerChatBox.innerHTML += `<div class="chat-msg bot">❌ فشل الاتصال بالسيرفر. تأكد من تشغيل ملف server.js عبر الـ Terminal.</div>`;
+    }
+    
+    drawerChatBox.scrollTop = drawerChatBox.scrollHeight;
+}
+        function handleDrawerKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendDrawerMessage();
+            }
+        }
+
+        window.onload = initDashboard;
+    </script>
+</body>
+</html>
